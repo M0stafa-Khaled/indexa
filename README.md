@@ -1,129 +1,78 @@
 <div align="center">
-  <img src="./public/logo.svg" alt="Indexa Logo" width="120" height="120" />
-  
-  # Indexa
-  
-  ### Organize Your Digital World
-  
-  <p>A hierarchical, authenticated information indexing platform for managing bookmarks and digital resources in a deeply nested tree structure.</p>
-  
-  [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat&logo=next.js)](https://nextjs.org/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.2-38bdf8?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-  [![Prisma](https://img.shields.io/badge/Prisma-7.6-2D3748?style=flat&logo=prisma)](https://www.prisma.io/)
-  
-  [Features](#-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started) • [Deployment](#-deployment) • [Documentation](#-documentation)
-  
+
+<img src="./public/logo.svg" alt="Indexa logo" width="110" height="110" />
+
+# Indexa
+
+**Organize your digital world.**
+A bookmark manager with nested folders, accounts, search, favorites and a trash bin.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-7.6-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,postgres,pnpm,vercel" alt="Tech stack icons" />
+
+[**Live site**](https://indexa-dev.vercel.app) · [Features](#-features) · [Tech stack](#-tech-stack) · [Getting started](#-getting-started)
+
 </div>
 
 ---
 
+## 📑 Table of contents
+
+- [About](#-about)
+- [Features](#-features)
+- [Tech stack](#-tech-stack)
+- [Data model](#-data-model)
+- [Project structure](#-project-structure)
+- [Getting started](#-getting-started)
+- [Scripts](#-scripts)
+- [Author](#-author)
+
 ## 📖 About
 
-**Indexa** is a modern bookmark management and information indexing platform that helps you organize your digital resources in a hierarchical tree structure. Whether you're managing personal bookmarks, building a knowledge base, or organizing team resources, Indexa provides an intuitive interface with powerful features.
+Indexa keeps bookmarks in folders nested as deep as you want, instead of one flat list. Each user has a private account and their own tree. It suits personal bookmarks, a small knowledge base or a set of resources for a project.
 
-> **Note:** This project was built with AI assistance as a development aid, but the architecture, design decisions, and implementation were guided by human oversight and requirements. AI tools were used to accelerate development while maintaining code quality and best practices.
+> **Note:** This project was built with AI assistance as a development aid. The architecture, design decisions and implementation were guided by human oversight and requirements.
 
 ## ✨ Features
 
-### Core Functionality
-- 🗂️ **Hierarchical Organization** - Organize bookmarks in unlimited nested folders
-- 🔐 **User Authentication** - Secure authentication with NextAuth.js
-- ⭐ **Favorites System** - Mark important items for quick access
-- 🔍 **Search & Filter** - Quickly find bookmarks across your entire tree
-- 📱 **Responsive Design** - Works seamlessly on desktop and mobile
-- 🎨 **Dark Mode Support** - Easy on the eyes with theme switching
+| Area | What you get |
+| --- | --- |
+| 🗂️ **Organization** | Nested folders and bookmarks with no fixed depth limit, drag and drop (dnd-kit), resizable panels |
+| 🔐 **Accounts** | Email and password sign-up and login with Auth.js (NextAuth v5), passwords hashed with bcrypt |
+| ⭐ **Quick access** | Favorites, recent items, search across your tree, keyboard shortcuts |
+| 🗑️ **Trash** | Soft delete with restore |
+| 📦 **Data** | Import and export, stats panel |
+| 🌗 **Theme** | Dark mode |
+| 🔎 **SEO** | Meta tags, Open Graph and Twitter images, sitemap, JSON-LD structured data |
+| 🚀 **Deployment** | Web app manifest, Vercel Analytics, `standalone` output |
 
-### Technical Features
-- 🚀 **Production-Ready SEO** - Comprehensive meta tags, Open Graph, Twitter Cards
-- 📊 **Structured Data** - JSON-LD schemas for search engines
-- 🔒 **Security Headers** - HSTS, CSP, X-Frame-Options, and more
-- ⚡ **Performance Optimized** - AVIF/WebP images, compression, caching
-- 📱 **PWA Support** - Progressive Web App with offline capabilities
-- 🎯 **Type-Safe** - Full TypeScript implementation
-- 🗄️ **Database-Driven** - PostgreSQL with Prisma ORM
+## 🛠️ Tech stack
 
-## 🛠️ Tech Stack
+| Area | Tool | Version |
+| --- | --- | --- |
+| Framework | Next.js (App Router) | ^16.2 |
+| UI library | React | ^19.2 |
+| Language | TypeScript | ^5 |
+| Styling | Tailwind CSS | ^4.2 |
+| UI primitives | Radix UI, shadcn/ui, Framer Motion | n/a |
+| State | Zustand | ^5 |
+| Forms | React Hook Form + Zod | ^7.72 / ^4.3 |
+| Database | PostgreSQL + Prisma (`@prisma/adapter-pg`) | ^7.6 |
+| Auth | next-auth + bcryptjs | ^5.0.0-beta.30 / ^3 |
+| Drag and drop | dnd-kit | ^6.3 |
+| Package manager | pnpm | 8+ |
 
-### Frontend
-- **Framework:** [Next.js 16.2](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript 5.0](https://www.typescriptlang.org/)
-- **Styling:** [Tailwind CSS 4.2](https://tailwindcss.com/)
-- **UI Components:** [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **State Management:** [Zustand](https://zustand-demo.pmnd.rs/)
-- **Forms:** [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
+Versions are the ranges in `package.json`.
 
-### Backend
-- **Runtime:** Node.js
-- **Database:** [PostgreSQL](https://www.postgresql.org/)
-- **ORM:** [Prisma 7.6](https://www.prisma.io/)
-- **Authentication:** [NextAuth.js v5](https://next-auth.js.org/)
-- **Validation:** [Zod](https://zod.dev/)
+## 🧬 Data model
 
-### DevOps & Tooling
-- **Package Manager:** pnpm
-- **Linting:** ESLint
-- **Deployment:** Standalone output (Docker-ready)
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** 18.x or higher
-- **pnpm** 8.x or higher
-- **PostgreSQL** 14.x or higher
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/m0stafa-khaled/indexa.git
-   cd indexa
-   ```
-
-2. **Install dependencies**
-   ```bash
-   pnpm install
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Update `.env` with your configuration:
-   ```env
-   # Database
-   DATABASE_URL="postgresql://user:password@localhost:5432/indexa"
-   
-   # NextAuth
-   NEXTAUTH_URL="http://localhost:3000"
-   NEXTAUTH_SECRET="your-secret-key"  # Generate with: openssl rand -base64 32
-   
-   # App
-   NEXT_PUBLIC_APP_URL="http://localhost:3000"
-   ```
-
-4. **Set up the database**
-   ```bash
-   # Push database schema
-   pnpm db:push
-   
-   # Or run migrations
-   pnpm db:migrate
-   ```
-
-5. **Run the development server**
-   ```bash
-   pnpm dev
-   ```
-
-6. **Open your browser**
-   
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 📦 Database Schema
+Folders and bookmarks share one table. A node's `parentId` points to its folder, which builds the tree.
 
 ```prisma
 model User {
@@ -138,46 +87,73 @@ model BookmarkNode {
   id          String    @id @default(uuid())
   userId      String
   parentId    String?
-  type        NodeType  # BOOKMARK | FOLDER
+  type        NodeType          // BOOKMARK | FOLDER
   title       String
   description String?
   url         String?
-  isFavorite  Boolean
-  parent      BookmarkNode?
-  children    BookmarkNode[]
+  isFavorite  Boolean   @default(false)
+  deletedAt   DateTime?         // set when moved to trash
+  parent      BookmarkNode?  @relation("NodeTree")
+  children    BookmarkNode[] @relation("NodeTree")
 }
 ```
 
-## 🔧 Available Scripts
+## 🗂️ Project structure
 
-```bash
-# Development
-pnpm dev              # Start development server
-
-# Production
-pnpm build            # Build for production
-pnpm start            # Start production server
-
-# Database
-pnpm db:push          # Push schema to database
-pnpm db:migrate       # Run migrations
-pnpm db:generate      # Generate Prisma client
-pnpm db:reset         # Reset database
-
-# Code Quality
-pnpm lint             # Run ESLint
+```text
+src/
+├── app/          # Pages, profile, auth API, manifest, sitemap, OG images
+├── components/   # App shell, tree and detail panels, dialogs, trash, stats
+├── hooks/
+├── lib/          # auth, db, schemas, actions, structured data
+├── store/        # Zustand stores (tree, dialogs)
+└── types/
+prisma/           # schema.prisma and migrations
 ```
 
-```bash
-# Build production bundle
-pnpm build
-```
----
+## 🚀 Getting started
 
-<div align="center">
-  
-  **Made with ❤️ and ⚡ AI assistance**
-  
-  [Report Bug](https://github.com/m0stafa-khaled/indexa/issues) • [Request Feature](https://github.com/m0stafa-khaled/indexa/issues)
-  
-</div>
+**Prerequisites:** Node.js 20+, pnpm 8+, PostgreSQL.
+
+```bash
+git clone https://github.com/M0stafa-Khaled/indexa.git
+cd indexa
+pnpm install          # also runs prisma generate
+cp .env.example .env
+```
+
+Set at least these values in `.env`:
+
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/indexa"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="generate with: openssl rand -base64 32"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+NEXT_PUBLIC_APP_NAME="Indexa"
+```
+
+`.env.example` also lists optional analytics and social variables (Google Analytics, Tag Manager, Twitter handle, Facebook app ID).
+
+Create the tables and start the app, then open http://localhost:3000:
+
+```bash
+pnpm db:push          # or: pnpm db:migrate
+pnpm dev
+```
+
+## 📜 Scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Dev server on port 3000 |
+| `pnpm build` | Production build |
+| `pnpm start` | Run the production build |
+| `pnpm lint` | ESLint |
+| `pnpm db:generate` | Generate the Prisma client |
+| `pnpm db:push` | Push the schema to the database |
+| `pnpm db:migrate` | Run migrations in development |
+| `pnpm db:reset` | Reset the database |
+
+## 👤 Author
+
+**Mostafa Khaled** · [@M0stafa-Khaled](https://github.com/M0stafa-Khaled)
