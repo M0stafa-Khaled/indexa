@@ -29,6 +29,12 @@ declare module "next-auth/jwt" {
   }
 }
 
+const secret = process.env.NEXTAUTH_SECRET;
+
+if (!secret) {
+  throw new Error("NEXTAUTH_SECRET is not set");
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: {
     strategy: "jwt",
@@ -89,8 +95,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return session;
     },
   },
-  secret:
-    process.env.NEXTAUTH_SECRET || "REDACTED",
+  secret,
 });
 
 export const requireAuth = async (): Promise<string> => {
